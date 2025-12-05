@@ -1,0 +1,173 @@
+public class Device {
+    protected boolean on;
+
+    public void turnOn() {
+        on = true;
+    }
+
+    public void turnOff() {
+        on = false;
+    }
+
+    public boolean isOn() {
+        return on;
+    }
+
+    public void showStatus() {
+        if (on) {
+            System.out.println("Device is ON");
+        } else {
+            System.out.println("Device is OFF");
+        }
+    }
+}
+
+public class AirConditioner extends Device {
+    private int speed;
+    private int temp;
+
+    public AirConditioner() {
+        speed = 3;
+        temp = 24;
+    }
+
+    public void setSpeed(int s) {
+        speed = s;
+    }
+
+    public void setTemp(int t) {
+        temp = t;
+    }
+
+    public void showStatus() {
+        if (on) {
+            System.out.println("Aircon ON - Speed: " + speed + ", Temp: " + temp);
+        } else {
+            System.out.println("Aircon OFF");
+        }
+    }
+}
+
+public class LampShade extends Device {
+    private int bright;
+    private String color;
+
+    public LampShade() {
+        bright = 100;
+        color = "Yellow";
+    }
+
+    public LampShade(LampShade l) {
+        bright = l.bright;
+        color = l.color;
+    }
+
+    public void setBright(int b) {
+        bright = b;
+    }
+
+    public void setColor(String c) {
+        color = c;
+    }
+
+    public void showStatus() {
+        if (on) {
+            System.out.println("Lamp ON - Bright: " + bright + ", Color: " + color);
+        } else {
+            System.out.println("Lamp OFF");
+        }
+    }
+}
+
+public class Television extends Device {
+    private int ch;
+    private int vol;
+
+    public Television() {
+        ch = 1;
+        vol = 10;
+    }
+
+    public void setChannel(int c) {
+        ch = c;
+    }
+
+    public void setVol(int v) {
+        vol = v;
+    }
+
+    public void showStatus() {
+        if (on) {
+            System.out.println("TV ON - Channel: " + ch + ", Volume: " + vol);
+        } else {
+            System.out.println("TV OFF");
+        }
+    }
+}
+
+public class Microwave extends Device {
+    private int timer;
+    private int heat;
+
+    public Microwave() {
+        timer = 0;
+        heat = 0;
+    }
+
+    public void setTimer(int t) {
+        timer = t;
+    }
+
+    public void setHeat(int h) {
+        heat = h;
+    }
+
+    public void showStatus() {
+        if (on) {
+            System.out.println("Microwave ON - Timer: " + timer + ", Heat: " + heat);
+        } else {
+            System.out.println("Microwave OFF");
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        AirConditioner ac = new AirConditioner();
+        LampShade lamp1 = new LampShade();
+        LampShade lamp2 = new LampShade(lamp1);
+        Television tv = new Television();
+        Microwave mw = new Microwave();
+
+        Device[] devs = { ac, lamp1, lamp2, tv, mw };
+
+        turnAll(devs, true);
+        System.out.println("Devices ON: " + countOn(devs));
+        System.out.println();
+
+        for (Device d : devs) {
+            d.showStatus();
+        }
+    }
+
+    public static void turnAll(Device[] d, boolean p) {
+        for (int i = 0; i < d.length; i++) {
+            if (p) {
+                d[i].turnOn();
+            } else {
+                d[i].turnOff();
+            }
+        }
+    }
+
+    public static int countOn(Device[] d) {
+        int c = 0;
+        for (int i = 0; i < d.length; i++) {
+            if (d[i].isOn()) {
+                c++;
+            }
+        }
+        return c;
+    }
+}
